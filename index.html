@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajay Rajbanshi | AI Data Trainer & Annotation Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-color: #f8f9fb;
+      --text-color: #333;
+      --card-bg: #fff;
+      --primary-color: #00adb5;
+      --header-bg: #1a1a2e;
+      --nav-bg: #16213e;
+      --footer-bg: #1a1a2e;
+    }
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --text-color: #e2e8f0;
+      --card-bg: #1e293b;
+      --primary-color: #00adb5;
+      --header-bg: #0a0f1f;
+      --nav-bg: #111827;
+      --footer-bg: #0a0f1f;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+    header h1 { font-size: 2.2rem; font-weight: 600; }
+    header p { font-size: 1.1rem; color: #ccc; }
+
+    .theme-toggle {
+      position: absolute; top: 15px; right: 20px;
+      background: var(--primary-color); border: none; color: white;
+      padding: 8px 15px; border-radius: 20px; cursor: pointer;
+      font-weight: 500; transition: 0.3s;
+    }
+    .theme-toggle:hover { opacity: 0.8; }
+
+    nav {
+      background: var(--nav-bg);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 1rem;
+    }
+    nav a { color: #f8f9fb; text-decoration: none; font-weight: 500; transition: 0.3s; }
+    nav a:hover { color: var(--primary-color); }
+
+    section {
+      max-width: 1100px;
+      margin: 3rem auto;
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    h2 {
+      color: var(--primary-color);
+      border-left: 5px solid var(--primary-color);
+      padding-left: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .skills span {
+      display: inline-block;
+      background: var(--primary-color);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      margin: 5px;
+      font-size: 0.9rem;
+      transition: transform 0.3s;
+    }
+    .skills span:hover { transform: scale(1.05); }
+
+    .filters {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .filters button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .filters button.active { background: #333; }
+    .filters button:hover { opacity: 0.8; transform: scale(1.05); }
+
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .project-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s, opacity 0.5s;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .project-card.visible { opacity: 1; transform: translateY(0); }
+    .project-card.show { opacity: 1; transform: translateY(0); display: block; }
+    .project-card.hide { opacity: 0; transform: translateY(40px); display: none; }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    .project-card img { width: 100%; height: 180px; object-fit: cover; }
+    .project-content { padding: 1rem 1.2rem; }
+    .project-content h3 { color: var(--primary-color); margin-bottom: 0.5rem; }
+
+    footer {
+      background: var(--footer-bg);
+      color: #ccc;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+    footer a { color: var(--primary-color); text-decoration: none; margin: 0 0.5rem; }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      nav { gap: 1rem; }
+      section { margin: 1.5rem; padding: 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Ajay Rajbanshi</h1>
+    <p>AI Data Trainer & Annotation Specialist</p>
+    <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      Detail-oriented AI Data Trainer with hands-on experience in data annotation,
+      cleaning, and model evaluation for AI and ML projects. Proven ability to
+      enhance model performance and data quality through precise labeling and
+      collaboration with cross-functional teams.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Key Skills</h2>
+    <div class="skills">
+      <span>Python</span>
+      <span>AI / Machine Learning</span>
+      <span>Data Annotation</span>
+      <span>Data Analysis</span>
+      <span>Leadership</span>
+      <span>Communication</span>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Highlighted Projects</h2>
+    <div class="filters">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="ai">AI / ML</button>
+      <button data-filter="annotation">Annotation</button>
+      <button data-filter="analysis">Analysis</button>
+    </div>
+
+    <div class="projects-container">
+      <div class="project-card" data-category="annotation">
+        <img src="https://i.pinimg.com/736x/c3/3b/5d/c33b5d14a5d51bb45bf3ace4659a94e7.jpg" alt="Autonomous Vehicle Dataset Labeling" />
+        <div class="project-content">
+          <h3>Autonomous Vehicle Dataset Labeling</h3>
+          <p>Annotated 3D images and LiDAR scans for self-driving datasets using CVAT & Labelbox.</p>
+        </div>
+      </div>
+      <div class="project-card" data-category="ai">
+        <img src="https://i.pinimg.com/736x/dc/b2/54/dcb25442fb0340fc07625668e7f251ed.jpg" alt="AI Model Evaluation" />
+        <div class="project-content">
+          <h3>AI Model Evaluation</h3>
+          <p>Performed testing & validation for an object detection model, improving precision by 10%.</p>
+        </div>
+      </div>
+      <div class="project-card" data-category="analysis">
+        <img src="https://i.pinimg.com/1200x/d1/d0/84/d1d084b862d95e03101d0bf3bddc51be.jpg" alt="Retail Product Data Analysis" />
+        <div class="project-content">
+          <h3>Retail Product Data Analysis</h3>
+          <p>Curated and analyzed product data to enhance AI-driven recommendation systems.</p>
+        </div>
+      </div>
+      <div class="project-card" data-category="annotation">
+        <img src="https://i.pinimg.com/1200x/55/53/e3/5553e37e87d4a823992f981dab2463d3.jpg" alt="Speech Data Annotation" />
+        <div class="project-content">
+          <h3>Speech Data Annotation</h3>
+          <p>Transcribed multilingual audio datasets for training voice recognition models.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><strong>Email:</strong> <a href="mailto:krishnazhai0721@gmail.com">krishnazhai0721@gmail.com</a></p>
+    <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ajay-rajbanshi-a42893301" target="_blank">Ajay Rajbanshi</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Ajay Rajbanshi | Designed with passion for AI & Data</p>
+    <div>
+      <a href="https://www.linkedin.com/in/ajay-rajbanshi-a42893301" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/Ajay-Rajbanshi" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="mailto:krishnazhai0721@gmail.com"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeToggle.textContent = currentTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    themeToggle.addEventListener('click', () => {
+      const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    });
+
+    // Scroll reveal
+    const sections = document.querySelectorAll("section, .project-card");
+    const reveal = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < triggerBottom) sec.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", reveal);
+    reveal();
+
+    // Filter with animation
+    const buttons = document.querySelectorAll('.filters button');
+    const cards = document.querySelectorAll('.project-card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        cards.forEach(card => {
+          card.classList.remove('show', 'hide');
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.add('show');
+          } else {
+            card.classList.add('hide');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
